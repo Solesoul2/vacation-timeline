@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vacation Timeline</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Planning dashboard</p>
+        <h1 id="page-title"></h1>
+        <p id="page-subtitle" class="subtitle"></p>
+      </div>
+      <div class="hero-mark" aria-hidden="true">2026</div>
+    </header>
+
+    <section class="toolbar no-print" aria-label="Timeline controls">
+      <label><input id="toggle-references" type="checkbox" checked> Reference timelines</label>
+      <label><input id="toggle-old-plans" type="checkbox" checked> Old plans</label>
+      <label><input id="toggle-hijri" type="checkbox"> Hijri dates</label>
+      <label><input id="toggle-weekly" type="checkbox"> Weekly grid</label>
+      <label><input id="toggle-compact" type="checkbox"> Compact mode</label>
+      <span class="toolbar-spacer"></span>
+      <button id="print-button" type="button">Print / PDF</button>
+      <button id="export-button" type="button">Export JSON</button>
+      <label class="button file-button">Import JSON<input id="import-input" type="file" accept=".json,application/json"></label>
+      <button id="reset-button" class="danger-button" type="button">Reset</button>
+    </section>
+
+    <section id="validation" class="validation" aria-live="polite"></section>
+
+    <section class="timeline-card">
+      <div id="timeline" class="timeline-scroll" aria-label="Vacation timeline"></div>
+    </section>
+
+    <section class="legend-card">
+      <h2>Legend</h2>
+      <div id="legend" class="legend"></div>
+    </section>
+
+    <details class="editor-card no-print">
+      <summary>JSON configuration editor</summary>
+      <p>Edit titles, dates, people, ranges, references, colors, and styles. Dates use <code>YYYY-MM-DD</code>.</p>
+      <textarea id="config-editor" spellcheck="false" aria-label="JSON configuration"></textarea>
+      <div class="editor-actions">
+        <button id="apply-button" type="button">Apply configuration</button>
+        <span id="editor-feedback" aria-live="polite"></span>
+      </div>
+    </details>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
